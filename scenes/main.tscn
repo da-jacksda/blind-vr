@@ -21,8 +21,6 @@ glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0wfyh"]
-
 [sub_resource type="BoxMesh" id="BoxMesh_jyhfs"]
 subdivide_width = 32
 subdivide_height = 32
@@ -40,7 +38,7 @@ environment = SubResource("Environment_jyhfs")
 
 [node name="StartXR" parent="." unique_id=1557754770 instance=ExtResource("1_o5qli")]
 
-[node name="XROrigin3D" parent="." unique_id=938965005 node_paths=PackedStringArray("cube") instance=ExtResource("2_0wfyh")]
+[node name="Player" parent="." unique_id=938965005 node_paths=PackedStringArray("cube") instance=ExtResource("2_0wfyh")]
 transform = Transform3D(-0.99376166, 0, -0.11152494, 0, 1, 0, 0.11152494, 0, -0.99376166, 0, 1.8, 0)
 cube = NodePath("../StaticBody3D")
 
@@ -48,12 +46,34 @@ cube = NodePath("../StaticBody3D")
 size = Vector3(6.7939453, 0.03857422, 6.6757813)
 material = SubResource("StandardMaterial3D_sugp2")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1968585942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
-material = SubResource("ShaderMaterial_0wfyh")
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1133991282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.734575, 0)
+visible = false
+size = Vector3(6.7939453, 0.03857422, 6.6757813)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=469217992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.367859, -3.2794085)
+size = Vector3(6.7939453, 4.774292, 0.001)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=213932159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.367859, 3.2840152)
+size = Vector3(6.7939453, 4.774292, 0.001)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=2002477729]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.364561, 2.367859, -0.0029380322)
+size = Vector3(6.628601, 4.774292, 0.001)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=865267497]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.3428667, 2.367859, -0.0029380322)
+size = Vector3(6.628601, 4.774292, 0.001)
+material = SubResource("StandardMaterial3D_sugp2")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=149094796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6261233, 1.8302135)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52464294, 2.445643)
 script = ExtResource("3_sugp2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=968760490]
@@ -62,3 +82,27 @@ surface_material_override/0 = SubResource("StandardMaterial3D_g2els")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1284282006]
 shape = SubResource("BoxShape3D_8yy02")
+metadata/vercidium_audio_material = "rock"
+
+[node name="VAListener" type="VAListener" parent="StaticBody3D" unique_id=946782324]
+current = true
+reverb_ray_count = 64
+reverb_bounce_count = 50
+scattering_seed = 1854908350
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=497198696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5185812, -2.0652165)
+script = ExtResource("3_sugp2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1827047783]
+mesh = SubResource("BoxMesh_jyhfs")
+surface_material_override/0 = SubResource("StandardMaterial3D_g2els")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=543443415]
+shape = SubResource("BoxShape3D_8yy02")
+metadata/vercidium_audio_material = "rock"
+
+[node name="VAWorld" type="VAWorld" parent="." unique_id=751084570]
+position = Vector3(-4.9983506, -0.93137825, -5.403164)
+bounds_size = Vector3(10.216892, 6.052406, 10.652085)
+bounds_color = Color(0.22413781, 0.284165, 0.56085366, 0.2509804)

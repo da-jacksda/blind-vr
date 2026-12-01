@@ -5,8 +5,13 @@ var left_hand: XRToolsHand = $LeftHand/LeftHand
 @onready
 var right_hand: XRToolsHand = $RightHand/RightHand
 
+@onready
+var audio_source: VASourceRelative = $AudioSource
+
 @export
 var cube: StaticBody
+
+var playing: bool
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,7 +34,17 @@ func _process(delta: float) -> void:
 	print("GRIP: ", right_grip)
 	print("TRIGGER: ", right_trigger)
 	
+	if right_trigger >= 0.5:
+		if not playing:
+			play_audio()
+			playing = true
+	elif right_trigger < 0.25:
+		playing = false
+	
 	if left_trigger >= right_trigger:
 		cube.apply_shader(Color(left_trigger, left_trigger, left_trigger))
 	else:
 		cube.apply_shader(Color(right_trigger, right_trigger, right_trigger))
+
+func play_audio() -> void:
+	audio_source.play(0)

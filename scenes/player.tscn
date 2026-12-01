@@ -3,8 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="1_g2els"]
 [ext_resource type="Script" uid="uid://4fdar5evciuj" path="res://scripts/player.gd" id="1_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://m3v75dg5i2kn" path="res://assets/audio/sfx/finger_snap.wav" id="4_dqkch"]
 
-[node name="XROrigin3D" type="XROrigin3D" unique_id=938965005]
+[node name="Player" type="XROrigin3D" unique_id=938965005]
 script = ExtResource("1_qhqgy")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=797932073]
@@ -18,3 +19,8 @@ tracker = &"left_hand"
 tracker = &"right_hand"
 
 [node name="RightHand" parent="RightHand" unique_id=558327464 instance=ExtResource("2_qhqgy")]
+
+[node name="AudioSource" type="VASourceRelative" parent="." unique_id=1254894798]
+streams = Array[AudioStream]([ExtResource("4_dqkch")])
+pitch_randomness = 1.46
+volume_randomness_db = 4.2
