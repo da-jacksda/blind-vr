@@ -9,7 +9,7 @@ var right_hand: XRToolsHand = $RightHand/RightHand
 var audio_source: VASourceRelative = $AudioSource
 
 @export
-var cube: StaticBody
+var objects: Array[StaticBody]
 
 var playing: bool
 
@@ -42,9 +42,11 @@ func _process(delta: float) -> void:
 		playing = false
 	
 	if left_trigger >= right_trigger:
-		cube.apply_shader(Color(left_trigger, left_trigger, left_trigger))
+		for obj in objects:
+			obj.apply_shader(Color(left_trigger, left_trigger, left_trigger))
 	else:
-		cube.apply_shader(Color(right_trigger, right_trigger, right_trigger))
+		for obj in objects:
+			obj.apply_shader(Color(right_trigger, right_trigger, right_trigger))
 
 func play_audio() -> void:
 	audio_source.play(0)
