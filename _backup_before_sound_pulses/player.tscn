@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ce17w0x1gh3gq"]
+
+[ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="1_g2els"]
+[ext_resource type="Script" uid="uid://4fdar5evciuj" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://m3v75dg5i2kn" path="res://assets/audio/sfx/finger_snap.wav" id="4_dqkch"]
+
+[node name="Player" type="XROrigin3D" unique_id=938965005 node_paths=PackedStringArray("light")]
+script = ExtResource("1_qhqgy")
+light = NodePath("RightHand/RightHand/OmniLight3D")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=797932073]
+
+[node name="VAListener" type="VAListener" parent="XRCamera3D" unique_id=181685776]
+current = true
+reverb_ray_count = 64
+reverb_bounce_count = 50
+reverb_energy_cap = 0.035
+minimum_reverb_energy = 0.075
+scattering_seed = 1854908350
+
+[node name="LeftHand" type="XRController3D" parent="." unique_id=818092878]
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="LeftHand" unique_id=1172626060 instance=ExtResource("1_g2els")]
+
+[node name="RightHand" type="XRController3D" parent="." unique_id=1619221871]
+tracker = &"right_hand"
+
+[node name="RightHand" parent="RightHand" unique_id=558327464 instance=ExtResource("2_qhqgy")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="RightHand/RightHand" unique_id=513592736]
+light_indirect_energy = 0.0
+light_size = 0.137
+light_specular = 0.0
+omni_range = 10.52
+
+[node name="AudioSource" type="VASourceRelative" parent="." unique_id=1254894798]
+streams = Array[AudioStream]([ExtResource("4_dqkch")])
+pitch_randomness = 1.46
+volume_randomness_db = 4.2

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=4 uid="uid://47q4wm35dumb"]
+
+[ext_resource type="Shader" uid="uid://dorxg5donurr4" path="res://shaders/sound_pulse.gdshader" id="1_pulse"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pulse")
+shader_parameter/albedo = Color(0.8, 0.85, 1, 1)
+shader_parameter/wave_color = Color(0.45, 0.85, 1, 1)
+shader_parameter/bands = 4
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_threshold = 0.65
+shader_parameter/wave_speed = 8.0
+shader_parameter/ring_width = 0.6
+shader_parameter/lifetime = 2.5
+shader_parameter/max_range = 15.0
+shader_parameter/ring_boost = 1.5
+shader_parameter/trail_strength = 0.35
+shader_parameter/min_facing = 0.15
+shader_parameter/pulse_data = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/pulse_age = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)

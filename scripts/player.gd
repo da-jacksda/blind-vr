@@ -11,46 +11,59 @@ var audio_source: VASourceRelative = $AudioSource
 @export
 var objects: Array[StaticBody]
 
-var playing: bool
-
+## How fast the trigger must be pulled (trigger units per second) for a full-volume snap.
+## A quick pull is a loud snap, a slow squeeze is a quiet one.
 @export
-var light: OmniLight3D
+var full_loudness_pull_speed: float = 12.0
+@export_range(0.0, 1.0)
+var min_loudness: float = 0.15
 
-var light_energy: float = 0.0
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+const PRESS_THRESHOLD := 0.9
+const RELEASE_THRESHOLD := 0.1
+
+var playing: bool = false
+var _prev_trigger: float = 0.0
+var _peak_pull_speed: float = 0.0
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var controller_values := get_trigger_values()
-	print(controller_values["right_trigger"], " ", light_energy)
-	if controller_values["right_trigger"] >= 0.9:
-		if not playing:
-			light_energy = controller_values["right_trigger"]
-			play_audio()
-			playing = true
-	elif controller_values["right_trigger"] < 0.1:
-		playing = false
-	
-	reduce_light_energy(delta)
-	
-	light.light_energy = light_energy
+	var trigger: float = controller_values["right_trigger"]
+	var pull_speed := (trigger - _prev_trigger) / maxf(delta, 0.0001)
+	_prev_trigger = trigger
 
-func reduce_light_energy(delta: float) -> void:
-	light_energy -= (delta * 0.5)
-	light_energy = clamp(light_energy, 0, 1)
+	if trigger < RELEASE_THRESHOLD:
+		playing = false
+		_peak_pull_speed = 0.0
+	elif not playing:
+		_peak_pull_speed = maxf(_peak_pull_speed, pull_speed)
+		if trigger >= PRESS_THRESHOLD:
+			playing = true
+			var loudness := clampf(_peak_pull_speed / full_loudness_pull_speed, min_loudness, 1.0)
+			make_sound(right_hand.global_position, loudness)
+
+	# Desktop testing without the headset: Enter/Space makes a full-volume sound at the head.
+	if Input.is_action_just_pressed("ui_accept"):
+		make_sound($XRCamera3D.global_position, 1.0)
+
+
+func make_sound(at: Vector3, loudness: float) -> void:
+	play_audio()
+	SoundPulses.emit_sound(at, loudness)
+
 
 func get_trigger_values() -> Dictionary[String, float]:
-	var controller_values: Dictionary[String, float]
-	controller_values["left_grip"] = left_hand._controller.get_float(left_hand.grip_action)
-	controller_values["left_trigger"] = left_hand._controller.get_float(left_hand.trigger_action)
-	
-	controller_values["right_grip"] = right_hand._controller.get_float(right_hand.grip_action)
-	controller_values["right_trigger"] = right_hand._controller.get_float(right_hand.trigger_action)
-	
+	var controller_values: Dictionary[String, float] = {
+		"left_grip": 0.0, "left_trigger": 0.0, "right_grip": 0.0, "right_trigger": 0.0,
+	}
+	if left_hand._controller:
+		controller_values["left_grip"] = left_hand._controller.get_float(left_hand.grip_action)
+		controller_values["left_trigger"] = left_hand._controller.get_float(left_hand.trigger_action)
+	if right_hand._controller:
+		controller_values["right_grip"] = right_hand._controller.get_float(right_hand.grip_action)
+		controller_values["right_trigger"] = right_hand._controller.get_float(right_hand.trigger_action)
 	return controller_values
+
 
 func play_audio() -> void:
 	audio_source.play(0)
