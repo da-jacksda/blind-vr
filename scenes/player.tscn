@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://m3v75dg5i2kn" path="res://assets/audio/sfx/finger_snap.wav" id="4_dqkch"]
 
-[node name="Player" type="XROrigin3D" unique_id=938965005]
+[node name="Player" type="XROrigin3D" unique_id=938965005 node_paths=PackedStringArray("light")]
 script = ExtResource("1_qhqgy")
+light = NodePath("RightHand/RightHand/OmniLight3D")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=797932073]
 
@@ -28,6 +29,14 @@ tracker = &"left_hand"
 tracker = &"right_hand"
 
 [node name="RightHand" parent="RightHand" unique_id=558327464 instance=ExtResource("2_qhqgy")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="RightHand/RightHand" unique_id=513592736]
+transform = Transform3D(-0.99376166, 0, 0.11152494, 0, 1, 0, -0.11152494, 0, -0.99376166, 0, 0.82973766, 0)
+light_energy = 0.0
+light_indirect_energy = 0.0
+light_size = 0.137
+light_specular = 0.0
+omni_range = 10.52
 
 [node name="AudioSource" type="VASourceRelative" parent="." unique_id=1254894798]
 streams = Array[AudioStream]([ExtResource("4_dqkch")])

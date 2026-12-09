@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://ce17w0x1gh3gq" path="res://scenes/player.tscn" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://dd47nyb1xwhm6" path="res://scripts/static_body.gd" id="3_sugp2"]
-[ext_resource type="Material" uid="uid://csas5k3fjkb45" path="res://new_standard_material_3d.tres" id="4_jyhfs"]
+[ext_resource type="Shader" uid="uid://bkga5nussilq0" path="res://shaders/cel_shader.gdshader" id="4_tbgi4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -20,14 +20,30 @@ background_mode = 2
 sky = SubResource("Sky_sugp2")
 glow_enabled = true
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jyhfs"]
+render_priority = 0
+shader = ExtResource("4_tbgi4")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/use_texture = false
+shader_parameter/bands = 16
+
 [sub_resource type="BoxMesh" id="BoxMesh_jyhfs"]
+material = SubResource("ShaderMaterial_jyhfs")
 subdivide_width = 32
 subdivide_height = 32
 subdivide_depth = 32
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8yy02"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tbgi4"]
+render_priority = 0
+shader = ExtResource("4_tbgi4")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/use_texture = false
+shader_parameter/bands = 16
+
 [sub_resource type="BoxMesh" id="BoxMesh_8yy02"]
+material = SubResource("ShaderMaterial_tbgi4")
 size = Vector3(8.037109, 0.026855469, 8.145508)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sugp2"]
@@ -41,7 +57,7 @@ environment = SubResource("Environment_jyhfs")
 [node name="StartXR" parent="." unique_id=1557754770 instance=ExtResource("1_o5qli")]
 
 [node name="Player" parent="." unique_id=938965005 node_paths=PackedStringArray("objects") instance=ExtResource("2_0wfyh")]
-transform = Transform3D(-0.99376166, 0, -0.11152494, 0, 1, 0, 0.11152494, 0, -0.99376166, 0, 1.8, 0)
+transform = Transform3D(-0.99376166, 0, -0.11152494, 0, 1, 0, 0.11152494, 0, -0.99376166, 0.0027339607, 1.0581653, -0.0010453463)
 objects = [NodePath("../Objects/StaticBody3D"), NodePath("../Objects/StaticBody3D2"), NodePath("../Objects/StaticBody"), NodePath("../Objects/StaticBody6"), NodePath("../Objects/StaticBody2"), NodePath("../Objects/StaticBody3"), NodePath("../Objects/StaticBody4"), NodePath("../Objects/StaticBody5")]
 
 [node name="VAWorld" type="VAWorld" parent="." unique_id=751084570]
@@ -68,7 +84,6 @@ metadata/vercidium_audio_material = "concrete"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody3D" unique_id=968760490]
 mesh = SubResource("BoxMesh_jyhfs")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody3D" unique_id=1284282006]
 shape = SubResource("BoxShape3D_8yy02")
@@ -81,7 +96,6 @@ metadata/vercidium_audio_material = "concrete"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody3D2" unique_id=1827047783]
 mesh = SubResource("BoxMesh_jyhfs")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody3D2" unique_id=543443415]
 shape = SubResource("BoxShape3D_8yy02")
@@ -94,7 +108,6 @@ metadata/_custom_type_script = "uid://dd47nyb1xwhm6"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody" unique_id=1771176369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
 mesh = SubResource("BoxMesh_8yy02")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody" unique_id=1460132889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
@@ -108,7 +121,6 @@ metadata/_custom_type_script = "uid://dd47nyb1xwhm6"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody6" unique_id=35818042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
 mesh = SubResource("BoxMesh_8yy02")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody6" unique_id=2134362687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
@@ -122,7 +134,6 @@ metadata/_custom_type_script = "uid://dd47nyb1xwhm6"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody2" unique_id=967302238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
 mesh = SubResource("BoxMesh_8yy02")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody2" unique_id=919661701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
@@ -136,7 +147,6 @@ metadata/_custom_type_script = "uid://dd47nyb1xwhm6"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody3" unique_id=1960491213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
 mesh = SubResource("BoxMesh_8yy02")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody3" unique_id=62340462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
@@ -150,7 +160,6 @@ metadata/_custom_type_script = "uid://dd47nyb1xwhm6"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody4" unique_id=1713843312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
 mesh = SubResource("BoxMesh_8yy02")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody4" unique_id=173747774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
@@ -164,7 +173,6 @@ metadata/_custom_type_script = "uid://dd47nyb1xwhm6"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/StaticBody5" unique_id=1749619512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
 mesh = SubResource("BoxMesh_8yy02")
-surface_material_override/0 = ExtResource("4_jyhfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/StaticBody5" unique_id=833878872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48657227, 0)
